@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amaya Sesmas - Botón de Pánico</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-color: #0c0c0c;
+      flex-direction: column;
+      color: white;
+      font-family: 'Arial', sans-serif;
+    }
+
+    h1 {
+      margin-bottom: 30px;
+      text-align: center;
+      font-size: 28px;
+      color: #ff4d4d;
+      text-shadow: 0 0 10px #ff4d4d;
+    }
+
+    button {
+      background-color: red;
+      border: none;
+      color: white;
+      padding: 20px 50px;
+      font-size: 26px;
+      border-radius: 100px;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 0 20px red;
+    }
+
+    button.active {
+      background-color: darkred;
+      box-shadow: 0 0 30px #ff0000, 0 0 60px #ff0000;
+    }
+
+    .status {
+      margin-top: 25px;
+      font-size: 18px;
+      color: #ddd;
+    }
+  </style>
+</head>
+<body>
+  <h1>🚨 Amaya Sesmas - Botón de Pánico 🚨</h1>
+  <button id="panicButton">Activar Alarma</button>
+  <p class="status" id="status">Alarma desactivada</p>
+
+  <audio id="alarmSound" src="https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg" loop></audio>
+
+  <script>
+    const button = document.getElementById('panicButton');
+    const statusText = document.getElementById('status');
+    const alarmSound = document.getElementById('alarmSound');
+    let alarmOn = false;
+
+    button.addEventListener('click', () => {
+      alarmOn = !alarmOn;
+      if (alarmOn) {
+        alarmSound.play();
+        button.textContent = 'Apagar Alarma';
+        button.classList.add('active');
+        statusText.textContent = '⚠️ Alarma activada ⚠️';
+      } else {
+        alarmSound.pause();
+        alarmSound.currentTime = 0;
+        button.textContent = 'Activar Alarma';
+        button.classList.remove('active');
+        statusText.textContent = 'Alarma desactivada';
+      }
+    });
+  </script>
+</body>
+</html>
